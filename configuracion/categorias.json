@@ -1,0 +1,16 @@
+{
+    "categorias_textuales": [
+        "computadoras",
+        "correo",
+        "impresoras",
+        "internet",
+        "sistemas"
+    ],
+    "categorias_visuales": [
+        "atasco_papel",
+        "computadora_dell",
+        "impresora",
+        "monitor_sin_senal",
+        "pantalla_error"
+    ]
+}

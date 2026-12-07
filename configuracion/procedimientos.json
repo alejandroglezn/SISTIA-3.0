@@ -1,0 +1,1058 @@
+{
+    "computadoras": {
+        "nombre": "Diagnóstico de computadoras",
+        "descripcion": "Identificación de problemas generales relacionados con computadoras.",
+        "pregunta_inicial": "tipo_problema",
+        "preguntas": {
+            "tipo_problema": {
+                "pregunta": "¿Qué problema presenta tu computadora?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "No enciende",
+                    "2": "Enciende, pero no muestra imagen",
+                    "3": "Muestra un mensaje de error",
+                    "4": "Se encuentra congelada",
+                    "5": "Otro problema"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Revisaremos la alimentación eléctrica.",
+                        "siguiente": "alimentacion"
+                    },
+                    "2": {
+                        "recomendacion": "Revisaremos la ausencia de imagen.",
+                        "siguiente": null,
+                        "accion": "iniciar_diagnostico",
+                        "diagnostico": "monitor_sin_senal"
+                    },
+                    "3": {
+                        "recomendacion": "Necesitamos conocer el mensaje de error.",
+                        "siguiente": null,
+                        "accion": "iniciar_diagnostico",
+                        "diagnostico": "error_computadora"
+                    },
+                    "4": {
+                        "recomendacion": "Evita apagar el equipo de manera forzada si tienes información sin guardar. Contacta al departamento de Sistemas.",
+                        "siguiente": null,
+                        "accion": "escalar_incidencia"
+                    },
+                    "5": {
+                        "recomendacion": "Describe el problema al departamento de Sistemas para continuar la revisión.",
+                        "siguiente": null,
+                        "accion": "escalar_incidencia"
+                    }
+                }
+            },
+            "alimentacion": {
+                "pregunta": "¿La computadora está conectada correctamente a la corriente eléctrica?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Sí",
+                    "2": "No",
+                    "3": "No lo he verificado"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Verifica el indicador de encendido.",
+                        "siguiente": "indicador"
+                    },
+                    "2": {
+                        "recomendacion": "Conecta correctamente el cable de alimentación e intenta encenderla.",
+                        "siguiente": "indicador"
+                    },
+                    "3": {
+                        "recomendacion": "Revisa las conexiones externas de alimentación eléctrica.",
+                        "siguiente": "indicador"
+                    }
+                }
+            },
+            "indicador": {
+                "pregunta": "¿Cuál es el estado del indicador de encendido de la computadora?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Blanco",
+                    "2": "Naranja",
+                    "3": "Apagado",
+                    "4": "Otro color o no estoy seguro"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Comprueba si la computadora muestra imagen correctamente.",
+                        "siguiente": "imagen"
+                    },
+                    "2": {
+                        "recomendacion": "El indicador naranja podría señalar una condición que requiere revisión. Contacta al departamento de Sistemas.",
+                        "siguiente": null,
+                        "accion": "escalar_incidencia"
+                    },
+                    "3": {
+                        "recomendacion": "El equipo continúa sin mostrar señales de encendido. Contacta a Sistemas.",
+                        "siguiente": null,
+                        "accion": "escalar_incidencia"
+                    },
+                    "4": {
+                        "recomendacion": "Solicita al departamento de Sistemas la revisión del indicador.",
+                        "siguiente": null,
+                        "accion": "escalar_incidencia"
+                    }
+                }
+            },
+            "imagen": {
+                "pregunta": "¿La computadora muestra imagen?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Sí",
+                    "2": "No"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Comprueba que el equipo funcione correctamente.",
+                        "siguiente": "solucionado"
+                    },
+                    "2": {
+                        "recomendacion": "Continuaremos con la revisión del monitor.",
+                        "siguiente": null,
+                        "accion": "iniciar_diagnostico",
+                        "diagnostico": "monitor_sin_senal"
+                    }
+                }
+            },
+            "solucionado": {
+                "pregunta": "¿La computadora funciona correctamente?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Sí",
+                    "2": "No"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Excelente, el problema quedó solucionado.",
+                        "siguiente": null,
+                        "accion": "finalizar_diagnostico"
+                    },
+                    "2": {
+                        "recomendacion": "Contacta al departamento de Sistemas.",
+                        "siguiente": null,
+                        "accion": "escalar_incidencia"
+                    }
+                }
+            }
+        }
+    },
+    "impresoras": {
+        "nombre": "Diagnóstico de impresoras",
+        "descripcion": "Identificación de problemas generales relacionados con impresoras.",
+        "pregunta_inicial": "encendida",
+        "preguntas": {
+            "encendida": {
+                "pregunta": "¿La impresora está encendida?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Sí",
+                    "2": "No",
+                    "3": "No lo he verificado"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Continuaremos revisando la impresora.",
+                        "siguiente": "papel"
+                    },
+                    "2": {
+                        "recomendacion": "Verifica que la impresora esté conectada e intenta encenderla.",
+                        "siguiente": "papel"
+                    },
+                    "3": {
+                        "recomendacion": "Revisa el indicador de encendido de la impresora.",
+                        "siguiente": "papel"
+                    }
+                }
+            },
+            "papel": {
+                "pregunta": "¿La impresora tiene papel?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Sí",
+                    "2": "No",
+                    "3": "No lo he verificado"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Continuaremos revisando posibles errores.",
+                        "siguiente": "error"
+                    },
+                    "2": {
+                        "recomendacion": "Coloca papel en la bandeja correspondiente.",
+                        "siguiente": "error"
+                    },
+                    "3": {
+                        "recomendacion": "Revisa la disponibilidad de papel.",
+                        "siguiente": "error"
+                    }
+                }
+            },
+            "error": {
+                "pregunta": "¿La impresora muestra algún mensaje de error?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Sí",
+                    "2": "No",
+                    "3": "No lo he verificado"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Revisa el mensaje mostrado. No fuerces los componentes internos.",
+                        "siguiente": "solucionado"
+                    },
+                    "2": {
+                        "recomendacion": "Intenta realizar una impresión de prueba.",
+                        "siguiente": "solucionado"
+                    },
+                    "3": {
+                        "recomendacion": "Revisa la pantalla o los indicadores de la impresora.",
+                        "siguiente": "solucionado"
+                    }
+                }
+            },
+            "solucionado": {
+                "pregunta": "¿La impresora ya funciona correctamente?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Sí",
+                    "2": "No"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Excelente, el problema quedó solucionado.",
+                        "siguiente": null,
+                        "accion": "finalizar_diagnostico"
+                    },
+                    "2": {
+                        "recomendacion": "El problema continúa. Contacta al departamento de Sistemas.",
+                        "siguiente": null,
+                        "accion": "escalar_incidencia"
+                    }
+                }
+            }
+        }
+    },
+    "atasco_papel": {
+        "nombre": "Diagnóstico de atasco de papel",
+        "descripcion": "Orientación inicial ante posibles atascos de papel en impresoras.",
+        "pregunta_inicial": "papel_atorado",
+        "preguntas": {
+            "papel_atorado": {
+                "pregunta": "¿Puedes confirmar que hay papel atorado en la impresora?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Sí",
+                    "2": "No",
+                    "3": "No estoy seguro"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Revisa únicamente las áreas accesibles indicadas por el fabricante.",
+                        "siguiente": "papel_accesible"
+                    },
+                    "2": {
+                        "recomendacion": "No se ha confirmado un atasco de papel. Revisaremos el problema general.",
+                        "siguiente": null,
+                        "accion": "iniciar_diagnostico",
+                        "diagnostico": "impresoras"
+                    },
+                    "3": {
+                        "recomendacion": "No fuerces los componentes internos. Contacta al departamento de Sistemas.",
+                        "siguiente": null,
+                        "accion": "escalar_incidencia"
+                    }
+                }
+            },
+            "papel_accesible": {
+                "pregunta": "¿El papel atorado se encuentra en una zona accesible y puede retirarse sin forzar los componentes?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Sí",
+                    "2": "No",
+                    "3": "No estoy seguro"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Sigue las instrucciones del fabricante para retirar el papel. Evita las zonas calientes y no fuerces los componentes.",
+                        "siguiente": "solucionado"
+                    },
+                    "2": {
+                        "recomendacion": "No intentes desmontar la impresora. Contacta al departamento de Sistemas.",
+                        "siguiente": null,
+                        "accion": "escalar_incidencia"
+                    },
+                    "3": {
+                        "recomendacion": "Por seguridad, solicita la intervención del departamento de Sistemas.",
+                        "siguiente": null,
+                        "accion": "escalar_incidencia"
+                    }
+                }
+            },
+            "solucionado": {
+                "pregunta": "¿La impresora funciona correctamente después de la revisión?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Sí",
+                    "2": "No"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Excelente, el problema quedó solucionado.",
+                        "siguiente": null,
+                        "accion": "finalizar_diagnostico"
+                    },
+                    "2": {
+                        "recomendacion": "El problema continúa. Contacta al departamento de Sistemas.",
+                        "siguiente": null,
+                        "accion": "escalar_incidencia"
+                    }
+                }
+            }
+        }
+    },
+    "monitor_sin_senal": {
+        "nombre": "Diagnóstico de monitor sin señal",
+        "descripcion": "Revisión de computadoras que no muestran imagen en el monitor.",
+        "pregunta_inicial": "indicador",
+        "preguntas": {
+            "indicador": {
+                "pregunta": "¿De qué color está el indicador de encendido de la computadora?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Blanco",
+                    "2": "Naranja",
+                    "3": "Apagado",
+                    "4": "No estoy seguro"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Continuaremos revisando el monitor.",
+                        "siguiente": "monitor_encendido"
+                    },
+                    "2": {
+                        "recomendacion": "Contacta al departamento de Sistemas para revisar el indicador naranja.",
+                        "siguiente": null,
+                        "accion": "escalar_incidencia"
+                    },
+                    "3": {
+                        "recomendacion": "Primero revisaremos la alimentación eléctrica de la computadora.",
+                        "siguiente": "alimentacion"
+                    },
+                    "4": {
+                        "recomendacion": "Solicita apoyo a Sistemas para verificar el estado del equipo.",
+                        "siguiente": null,
+                        "accion": "escalar_incidencia"
+                    }
+                }
+            },
+            "alimentacion": {
+                "pregunta": "Después de revisar la conexión eléctrica, ¿la computadora enciende con indicador blanco?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Sí",
+                    "2": "No"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Continuaremos revisando el monitor.",
+                        "siguiente": "monitor_encendido"
+                    },
+                    "2": {
+                        "recomendacion": "Contacta al departamento de Sistemas.",
+                        "siguiente": null,
+                        "accion": "escalar_incidencia"
+                    }
+                }
+            },
+            "monitor_encendido": {
+                "pregunta": "¿El monitor está encendido?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Sí",
+                    "2": "No",
+                    "3": "No lo he verificado"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Revisaremos el cable de video.",
+                        "siguiente": "cable_video"
+                    },
+                    "2": {
+                        "recomendacion": "Verifica la alimentación eléctrica del monitor e intenta encenderlo.",
+                        "siguiente": "confirmar_monitor"
+                    },
+                    "3": {
+                        "recomendacion": "Revisa el indicador de encendido del monitor.",
+                        "siguiente": "confirmar_monitor"
+                    }
+                }
+            },
+            "confirmar_monitor": {
+                "pregunta": "Después de la revisión, ¿el monitor enciende?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Sí",
+                    "2": "No"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Continuaremos revisando el cable de video.",
+                        "siguiente": "cable_video"
+                    },
+                    "2": {
+                        "recomendacion": "Contacta al departamento de Sistemas.",
+                        "siguiente": null,
+                        "accion": "escalar_incidencia"
+                    }
+                }
+            },
+            "cable_video": {
+                "pregunta": "¿El cable de video está conectado correctamente a la computadora y al monitor?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Sí",
+                    "2": "No",
+                    "3": "No lo he verificado"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Comprueba que el monitor tenga seleccionada la entrada de video correcta.",
+                        "siguiente": "solucionado"
+                    },
+                    "2": {
+                        "recomendacion": "Ajusta las conexiones externas del cable de video sin forzarlas.",
+                        "siguiente": "solucionado"
+                    },
+                    "3": {
+                        "recomendacion": "Revisa ambos extremos del cable de video y la entrada seleccionada.",
+                        "siguiente": "solucionado"
+                    }
+                }
+            },
+            "solucionado": {
+                "pregunta": "¿El monitor muestra imagen correctamente?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Sí",
+                    "2": "No"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Excelente, el problema quedó solucionado.",
+                        "siguiente": null,
+                        "accion": "finalizar_diagnostico"
+                    },
+                    "2": {
+                        "recomendacion": "La ausencia de imagen continúa. Contacta al departamento de Sistemas.",
+                        "siguiente": null,
+                        "accion": "escalar_incidencia"
+                    }
+                }
+            }
+        }
+    },
+    "internet": {
+        "nombre": "Diagnóstico de conectividad",
+        "descripcion": "Identificación de problemas de conexión a internet y sistemas internos.",
+        "pregunta_inicial": "cable_red",
+        "preguntas": {
+            "cable_red": {
+                "pregunta": "¿El cable de red está conectado correctamente a la computadora?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Sí",
+                    "2": "No",
+                    "3": "No lo he verificado",
+                    "4": "Utilizo una conexión inalámbrica"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Continuaremos revisando la conectividad.",
+                        "siguiente": "acceso_internet"
+                    },
+                    "2": {
+                        "recomendacion": "Conecta correctamente el cable de red.",
+                        "siguiente": "acceso_internet"
+                    },
+                    "3": {
+                        "recomendacion": "Revisa la conexión externa del cable de red.",
+                        "siguiente": "acceso_internet"
+                    },
+                    "4": {
+                        "recomendacion": "Comprueba que estés conectado a la red inalámbrica autorizada.",
+                        "siguiente": "acceso_internet"
+                    }
+                }
+            },
+            "acceso_internet": {
+                "pregunta": "¿Puedes abrir una página de internet autorizada, como Google?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Sí",
+                    "2": "No"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Existe acceso a la página consultada. Revisaremos los sistemas internos.",
+                        "siguiente": "sistemas_internos"
+                    },
+                    "2": {
+                        "recomendacion": "No se ha confirmado el acceso a internet. Revisaremos la conectividad interna.",
+                        "siguiente": "sistemas_internos"
+                    }
+                }
+            },
+            "sistemas_internos": {
+                "pregunta": "¿Puedes acceder a los sistemas internos del hotel que utilizas normalmente?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Sí",
+                    "2": "No",
+                    "3": "No lo sé"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Existe acceso a los sistemas internos. El problema podría estar relacionado con el acceso a internet o a una página.",
+                        "siguiente": "otros_usuarios"
+                    },
+                    "2": {
+                        "recomendacion": "El problema podría estar relacionado con la conectividad de red.",
+                        "siguiente": "otros_usuarios"
+                    },
+                    "3": {
+                        "recomendacion": "No se ha confirmado la conectividad interna.",
+                        "siguiente": "otros_usuarios"
+                    }
+                }
+            },
+            "otros_usuarios": {
+                "pregunta": "¿Otros compañeros presentan el mismo problema de conectividad?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Sí",
+                    "2": "No",
+                    "3": "No lo sé"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Podría tratarse de una incidencia general. Contacta al departamento de Sistemas.",
+                        "siguiente": null,
+                        "accion": "escalar_incidencia"
+                    },
+                    "2": {
+                        "recomendacion": "La incidencia podría estar limitada a tu equipo o conexión.",
+                        "siguiente": "solucionado"
+                    },
+                    "3": {
+                        "recomendacion": "No se ha determinado el alcance de la incidencia.",
+                        "siguiente": "solucionado"
+                    }
+                }
+            },
+            "solucionado": {
+                "pregunta": "¿La conexión funciona correctamente después de las verificaciones?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Sí",
+                    "2": "No"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Excelente, el problema quedó solucionado.",
+                        "siguiente": null,
+                        "accion": "finalizar_diagnostico"
+                    },
+                    "2": {
+                        "recomendacion": "Contacta al departamento de Sistemas para continuar la revisión.",
+                        "siguiente": null,
+                        "accion": "escalar_incidencia"
+                    }
+                }
+            }
+        }
+    },
+    "correo": {
+        "nombre": "Diagnóstico de correo electrónico",
+        "descripcion": "Orientación ante problemas de envío, recepción y acceso al correo electrónico.",
+        "pregunta_inicial": "tipo_problema",
+        "preguntas": {
+            "tipo_problema": {
+                "pregunta": "¿Qué problema presenta tu correo electrónico?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "No puedo enviar correos",
+                    "2": "No recibo correos",
+                    "3": "Outlook no abre",
+                    "4": "Solicita contraseña",
+                    "5": "Aparece un mensaje de error"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Revisaremos la conectividad.",
+                        "siguiente": "acceso_internet"
+                    },
+                    "2": {
+                        "recomendacion": "Revisaremos la conectividad.",
+                        "siguiente": "acceso_internet"
+                    },
+                    "3": {
+                        "recomendacion": "Recopilaremos información del problema.",
+                        "siguiente": null,
+                        "accion": "iniciar_diagnostico",
+                        "diagnostico": "error_correo"
+                    },
+                    "4": {
+                        "recomendacion": "Revisaremos si hubo cambios de contraseña.",
+                        "siguiente": "credenciales"
+                    },
+                    "5": {
+                        "recomendacion": "Necesitamos conocer el mensaje de error.",
+                        "siguiente": null,
+                        "accion": "iniciar_diagnostico",
+                        "diagnostico": "error_correo"
+                    }
+                }
+            },
+            "acceso_internet": {
+                "pregunta": "¿Puedes abrir otras páginas de internet?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Sí",
+                    "2": "No"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Revisaremos el estado de Outlook.",
+                        "siguiente": "estado_outlook"
+                    },
+                    "2": {
+                        "recomendacion": "Primero revisaremos la conectividad.",
+                        "siguiente": null,
+                        "accion": "iniciar_diagnostico",
+                        "diagnostico": "internet"
+                    }
+                }
+            },
+            "estado_outlook": {
+                "pregunta": "¿Outlook indica que está desconectado o trabajando sin conexión?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Sí",
+                    "2": "No",
+                    "3": "No lo sé"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Comprueba si está activada la opción Trabajar sin conexión.",
+                        "siguiente": "solucionado"
+                    },
+                    "2": {
+                        "recomendacion": "Comprueba si existen mensajes de error.",
+                        "siguiente": "solucionado"
+                    },
+                    "3": {
+                        "recomendacion": "Revisa el estado de conexión en la ventana de Outlook.",
+                        "siguiente": "solucionado"
+                    }
+                }
+            },
+            "credenciales": {
+                "pregunta": "¿Cambiaste recientemente tu contraseña de correo electrónico?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Sí",
+                    "2": "No",
+                    "3": "No estoy seguro"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Utiliza tus credenciales vigentes únicamente en la ventana autorizada de autenticación. No compartas tu contraseña.",
+                        "siguiente": "solucionado"
+                    },
+                    "2": {
+                        "recomendacion": "Evita intentos repetidos de autenticación. Contacta al departamento de Sistemas.",
+                        "siguiente": null,
+                        "accion": "escalar_incidencia"
+                    },
+                    "3": {
+                        "recomendacion": "Solicita apoyo al departamento de Sistemas.",
+                        "siguiente": null,
+                        "accion": "escalar_incidencia"
+                    }
+                }
+            },
+            "solucionado": {
+                "pregunta": "¿El correo electrónico funciona correctamente?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Sí",
+                    "2": "No"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Excelente, el problema quedó solucionado.",
+                        "siguiente": null,
+                        "accion": "finalizar_diagnostico"
+                    },
+                    "2": {
+                        "recomendacion": "Contacta al departamento de Sistemas.",
+                        "siguiente": null,
+                        "accion": "escalar_incidencia"
+                    }
+                }
+            }
+        }
+    },
+    "sistemas": {
+        "nombre": "Diagnóstico de sistemas",
+        "descripcion": "Orientación inicial ante problemas de acceso a los sistemas del hotel.",
+        "pregunta_inicial": "sistema",
+        "preguntas": {
+            "sistema": {
+                "pregunta": "¿En qué sistema presentas el problema?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Navision",
+                    "2": "Zennio",
+                    "3": "SALTO Systems",
+                    "4": "Total POS",
+                    "5": "Otro sistema"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Identificaremos el tipo de incidencia.",
+                        "siguiente": "tipo_problema"
+                    },
+                    "2": {
+                        "recomendacion": "Identificaremos el tipo de incidencia.",
+                        "siguiente": "tipo_problema"
+                    },
+                    "3": {
+                        "recomendacion": "Identificaremos el tipo de incidencia.",
+                        "siguiente": "tipo_problema"
+                    },
+                    "4": {
+                        "recomendacion": "Identificaremos el tipo de incidencia.",
+                        "siguiente": "tipo_problema"
+                    },
+                    "5": {
+                        "recomendacion": "Identificaremos el tipo de incidencia.",
+                        "siguiente": "tipo_problema"
+                    }
+                }
+            },
+            "tipo_problema": {
+                "pregunta": "¿Qué problema presenta el sistema?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "No puedo iniciar sesión",
+                    "2": "La página no abre",
+                    "3": "Aparece un mensaje de error",
+                    "4": "Otro problema"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Revisaremos las condiciones de acceso.",
+                        "siguiente": "credenciales"
+                    },
+                    "2": {
+                        "recomendacion": "Revisaremos la conectividad y el acceso al sistema.",
+                        "siguiente": "acceso_internet"
+                    },
+                    "3": {
+                        "recomendacion": "Recopilaremos los detalles del error.",
+                        "siguiente": null,
+                        "accion": "iniciar_diagnostico",
+                        "diagnostico": "error_sistemas"
+                    },
+                    "4": {
+                        "recomendacion": "Necesitamos conocer los detalles de la incidencia.",
+                        "siguiente": null,
+                        "accion": "iniciar_diagnostico",
+                        "diagnostico": "error_sistemas"
+                    }
+                }
+            },
+            "credenciales": {
+                "pregunta": "¿Cambiaste recientemente tu contraseña o aparece un mensaje de acceso incorrecto?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Sí",
+                    "2": "No",
+                    "3": "No estoy seguro"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Verifica que utilizas tus credenciales vigentes. No compartas tu contraseña.",
+                        "siguiente": "solucionado"
+                    },
+                    "2": {
+                        "recomendacion": "Revisaremos si otros colaboradores pueden acceder al sistema.",
+                        "siguiente": "otros_usuarios"
+                    },
+                    "3": {
+                        "recomendacion": "No realices intentos repetidos de acceso. Contacta al departamento de Sistemas.",
+                        "siguiente": null,
+                        "accion": "escalar_incidencia"
+                    }
+                }
+            },
+            "acceso_internet": {
+                "pregunta": "¿Puedes abrir otras páginas web autorizadas?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Sí",
+                    "2": "No"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Comprobaremos si otros colaboradores pueden acceder al mismo sistema.",
+                        "siguiente": "otros_usuarios"
+                    },
+                    "2": {
+                        "recomendacion": "Podría existir un problema de conectividad.",
+                        "siguiente": null,
+                        "accion": "iniciar_diagnostico",
+                        "diagnostico": "internet"
+                    }
+                }
+            },
+            "otros_usuarios": {
+                "pregunta": "¿Otros compañeros pueden acceder correctamente al mismo sistema?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Sí",
+                    "2": "No",
+                    "3": "No lo sé"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "El problema podría estar relacionado con tu equipo, navegador o acceso.",
+                        "siguiente": "solucionado"
+                    },
+                    "2": {
+                        "recomendacion": "Podría tratarse de una incidencia general. Contacta al departamento de Sistemas.",
+                        "siguiente": null,
+                        "accion": "escalar_incidencia"
+                    },
+                    "3": {
+                        "recomendacion": "No se ha confirmado el alcance del problema.",
+                        "siguiente": "solucionado"
+                    }
+                }
+            },
+            "solucionado": {
+                "pregunta": "¿Ya puedes utilizar el sistema correctamente?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Sí",
+                    "2": "No"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Excelente, el problema quedó solucionado.",
+                        "siguiente": null,
+                        "accion": "finalizar_diagnostico"
+                    },
+                    "2": {
+                        "recomendacion": "Contacta al departamento de Sistemas.",
+                        "siguiente": null,
+                        "accion": "escalar_incidencia"
+                    }
+                }
+            }
+        }
+    },
+    "error_computadora": {
+        "nombre": "Diagnóstico de errores de computadora",
+        "descripcion": "Recopilación de información relacionada con errores en pantalla o inicio de Windows.",
+        "pregunta_inicial": "mensaje_error",
+        "preguntas": {
+            "mensaje_error": {
+                "pregunta": "¿Qué mensaje de error aparece en pantalla? No incluyas contraseñas ni información confidencial.",
+                "tipo": "texto",
+                "opciones": {},
+                "transiciones": {
+                    "*": {
+                        "recomendacion": "Gracias por proporcionar la información.",
+                        "siguiente": "actividad"
+                    }
+                }
+            },
+            "actividad": {
+                "pregunta": "¿Qué estabas haciendo cuando apareció el error?",
+                "tipo": "texto",
+                "opciones": {},
+                "transiciones": {
+                    "*": {
+                        "recomendacion": "Necesitamos determinar si Windows permite continuar trabajando.",
+                        "siguiente": "acceso_windows"
+                    }
+                }
+            },
+            "acceso_windows": {
+                "pregunta": "¿Puedes iniciar Windows y continuar trabajando?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Sí",
+                    "2": "No"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Guarda tu trabajo y proporciona los detalles del error a Sistemas.",
+                        "siguiente": null,
+                        "accion": "escalar_incidencia"
+                    },
+                    "2": {
+                        "recomendacion": "El problema requiere atención especializada. No modifiques la configuración de Windows. Contacta al departamento de Sistemas.",
+                        "siguiente": null,
+                        "accion": "escalar_incidencia"
+                    }
+                }
+            }
+        }
+    },
+    "error_correo": {
+        "nombre": "Diagnóstico de errores de correo",
+        "descripcion": "Recopilación de información relacionada con errores de Outlook y correo electrónico.",
+        "pregunta_inicial": "mensaje_error",
+        "preguntas": {
+            "mensaje_error": {
+                "pregunta": "¿Qué mensaje de error aparece en Outlook? Si no aparece ninguno, indícalo. No incluyas información confidencial.",
+                "tipo": "texto",
+                "opciones": {},
+                "transiciones": {
+                    "*": {
+                        "recomendacion": "Gracias por proporcionar la información.",
+                        "siguiente": "actividad"
+                    }
+                }
+            },
+            "actividad": {
+                "pregunta": "¿Cuándo se presenta el problema?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Al abrir Outlook",
+                    "2": "Al enviar correos",
+                    "3": "Al recibir correos",
+                    "4": "Al iniciar sesión",
+                    "5": "En otra actividad"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Revisaremos si otros colaboradores presentan el mismo problema.",
+                        "siguiente": "otros_usuarios"
+                    },
+                    "2": {
+                        "recomendacion": "Revisaremos si otros colaboradores presentan el mismo problema.",
+                        "siguiente": "otros_usuarios"
+                    },
+                    "3": {
+                        "recomendacion": "Revisaremos si otros colaboradores presentan el mismo problema.",
+                        "siguiente": "otros_usuarios"
+                    },
+                    "4": {
+                        "recomendacion": "Revisaremos si otros colaboradores presentan el mismo problema.",
+                        "siguiente": "otros_usuarios"
+                    },
+                    "5": {
+                        "recomendacion": "Revisaremos si otros colaboradores presentan el mismo problema.",
+                        "siguiente": "otros_usuarios"
+                    }
+                }
+            },
+            "otros_usuarios": {
+                "pregunta": "¿Otros compañeros presentan el mismo problema de correo?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Sí",
+                    "2": "No",
+                    "3": "No lo sé"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Podría tratarse de una incidencia general. Contacta al departamento de Sistemas.",
+                        "siguiente": null,
+                        "accion": "escalar_incidencia"
+                    },
+                    "2": {
+                        "recomendacion": "Proporciona los detalles del error al departamento de Sistemas.",
+                        "siguiente": null,
+                        "accion": "escalar_incidencia"
+                    },
+                    "3": {
+                        "recomendacion": "No se ha determinado el alcance del error. Solicita la revisión de Sistemas.",
+                        "siguiente": null,
+                        "accion": "escalar_incidencia"
+                    }
+                }
+            }
+        }
+    },
+    "error_sistemas": {
+        "nombre": "Diagnóstico de errores en sistemas",
+        "descripcion": "Recopilación de información para la atención especializada de errores en sistemas.",
+        "pregunta_inicial": "sistema",
+        "preguntas": {
+            "sistema": {
+                "pregunta": "¿En qué sistema aparece el error?",
+                "tipo": "opciones",
+                "opciones": {
+                    "1": "Navision",
+                    "2": "Zennio",
+                    "3": "SALTO Systems",
+                    "4": "Total POS",
+                    "5": "Otro sistema"
+                },
+                "transiciones": {
+                    "1": {
+                        "recomendacion": "Recopilaremos los detalles del error.",
+                        "siguiente": "mensaje_error"
+                    },
+                    "2": {
+                        "recomendacion": "Recopilaremos los detalles del error.",
+                        "siguiente": "mensaje_error"
+                    },
+                    "3": {
+                        "recomendacion": "Recopilaremos los detalles del error.",
+                        "siguiente": "mensaje_error"
+                    },
+                    "4": {
+                        "recomendacion": "Recopilaremos los detalles del error.",
+                        "siguiente": "mensaje_error"
+                    },
+                    "5": {
+                        "recomendacion": "Recopilaremos los detalles del error.",
+                        "siguiente": "mensaje_error"
+                    }
+                }
+            },
+            "mensaje_error": {
+                "pregunta": "¿Qué mensaje de error aparece en pantalla? No incluyas contraseñas ni información confidencial.",
+                "tipo": "texto",
+                "opciones": {},
+                "transiciones": {
+                    "*": {
+                        "recomendacion": "Gracias por proporcionar la información.",
+                        "siguiente": "actividad"
+                    }
+                }
+            },
+            "actividad": {
+                "pregunta": "¿Qué estabas haciendo cuando apareció el error?",
+                "tipo": "texto",
+                "opciones": {},
+                "transiciones": {
+                    "*": {
+                        "recomendacion": "Proporciona los detalles recopilados al departamento de Sistemas para continuar la revisión especializada.",
+                        "siguiente": null,
+                        "accion": "escalar_incidencia"
+                    }
+                }
+            }
+        }
+    }
+}

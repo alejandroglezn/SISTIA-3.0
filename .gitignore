@@ -1,0 +1,38 @@
+# Archivos temporales de Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Credenciales y configuraciones privadas
+.env
+.env.*
+.streamlit/secrets.toml
+secrets.toml
+credentials.json
+*.pem
+*.key
+
+# Registros de ejecución
+logs/
+*.log
+
+# Archivos temporales y respaldos
+*.tmp
+*.bak
+*.backup
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Datos privados
+datos_privados/
+imagenes_privadas/

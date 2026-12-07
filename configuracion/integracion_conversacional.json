@@ -1,0 +1,131 @@
+{
+    "campos_estado_integracion_espera": [
+        "categoria_imagen",
+        "confianza_visual",
+        "diagnostico",
+        "estado_conversacion",
+        "historial",
+        "intencion",
+        "mensaje_usuario",
+        "pregunta_actual",
+        "requiere_soporte",
+        "solucionado",
+        "verificaciones"
+    ],
+    "estados_espera_integracion": [
+        "esperando_aclaracion",
+        "esperando_confirmacion",
+        "esperando_informacion"
+    ],
+    "campos_respuesta_integracion_espera": [
+        "accion",
+        "categoria_imagen",
+        "compatibilidad",
+        "confianza_visual",
+        "diagnostico",
+        "errores",
+        "estado_conversacion",
+        "exito",
+        "intencion",
+        "mensaje",
+        "nivel_confianza",
+        "pregunta",
+        "recomendacion",
+        "regla",
+        "requiere_soporte",
+        "solucionado"
+    ],
+    "matriz_transiciones_integracion_espera": {
+        "esperando_informacion": {
+            "esperando_informacion": true,
+            "esperando_confirmacion": true,
+            "esperando_aclaracion": true,
+            "en_diagnostico": true
+        },
+        "esperando_confirmacion": {
+            "esperando_informacion": true,
+            "esperando_confirmacion": true,
+            "esperando_aclaracion": true,
+            "en_diagnostico": true
+        },
+        "esperando_aclaracion": {
+            "esperando_informacion": true,
+            "esperando_confirmacion": false,
+            "esperando_aclaracion": true,
+            "en_diagnostico": true
+        }
+    },
+    "catalogo_respuestas_confirmacion": {
+        "esperando_confirmacion": {
+            "pregunta": "¿La identificación visual corresponde al equipo o problema reportado?",
+            "opciones": {
+                "1": {
+                    "descripcion": "Sí, la identificación es correcta",
+                    "accion": "confirmar_visual",
+                    "equivalencias": [
+                        "1",
+                        "si",
+                        "correcto",
+                        "confirmo",
+                        "es correcto"
+                    ]
+                },
+                "2": {
+                    "descripcion": "No, la identificación es incorrecta",
+                    "accion": "rechazar_visual",
+                    "equivalencias": [
+                        "2",
+                        "no",
+                        "incorrecto",
+                        "es incorrecto"
+                    ]
+                },
+                "3": {
+                    "descripcion": "No estoy seguro",
+                    "accion": "solicitar_informacion",
+                    "equivalencias": [
+                        "3",
+                        "no estoy seguro",
+                        "no se",
+                        "no lo se"
+                    ]
+                }
+            }
+        },
+        "esperando_aclaracion": {
+            "pregunta": "¿Cuál de las incidencias deseas atender?",
+            "opciones": {
+                "1": {
+                    "descripcion": "La incidencia descrita en el texto",
+                    "accion": "seleccionar_texto",
+                    "equivalencias": [
+                        "1",
+                        "texto",
+                        "descripcion",
+                        "problema descrito"
+                    ]
+                },
+                "2": {
+                    "descripcion": "La incidencia identificada en la imagen",
+                    "accion": "seleccionar_imagen",
+                    "equivalencias": [
+                        "2",
+                        "imagen",
+                        "foto",
+                        "fotografia"
+                    ]
+                },
+                "3": {
+                    "descripcion": "Proporcionar información adicional",
+                    "accion": "solicitar_informacion",
+                    "equivalencias": [
+                        "3",
+                        "nueva informacion",
+                        "mas informacion",
+                        "aclarar"
+                    ]
+                }
+            }
+        }
+    }
+}

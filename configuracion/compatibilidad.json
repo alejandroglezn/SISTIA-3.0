@@ -1,0 +1,83 @@
+{
+    "matriz_compatibilidad": {
+        "impresoras": {
+            "atasco_papel": "compatible",
+            "computadora_dell": "contradictoria",
+            "impresora": "compatible",
+            "monitor_sin_senal": "contradictoria",
+            "pantalla_error": "indeterminada"
+        },
+        "computadoras": {
+            "atasco_papel": "contradictoria",
+            "computadora_dell": "compatible",
+            "impresora": "contradictoria",
+            "monitor_sin_senal": "compatible",
+            "pantalla_error": "compatible"
+        },
+        "internet": {
+            "atasco_papel": "contradictoria",
+            "computadora_dell": "indeterminada",
+            "impresora": "indeterminada",
+            "monitor_sin_senal": "indeterminada",
+            "pantalla_error": "indeterminada"
+        },
+        "sistemas": {
+            "atasco_papel": "contradictoria",
+            "computadora_dell": "indeterminada",
+            "impresora": "indeterminada",
+            "monitor_sin_senal": "indeterminada",
+            "pantalla_error": "compatible"
+        },
+        "correo": {
+            "atasco_papel": "contradictoria",
+            "computadora_dell": "indeterminada",
+            "impresora": "indeterminada",
+            "monitor_sin_senal": "indeterminada",
+            "pantalla_error": "compatible"
+        }
+    },
+    "diagnosticos_multimodales": [
+        {
+            "intencion": "impresoras",
+            "categoria_visual": "atasco_papel",
+            "diagnostico": "atasco_papel"
+        },
+        {
+            "intencion": "impresoras",
+            "categoria_visual": "impresora",
+            "diagnostico": "impresoras"
+        },
+        {
+            "intencion": "computadoras",
+            "categoria_visual": "computadora_dell",
+            "diagnostico": "computadoras"
+        },
+        {
+            "intencion": "computadoras",
+            "categoria_visual": "monitor_sin_senal",
+            "diagnostico": "monitor_sin_senal"
+        },
+        {
+            "intencion": "computadoras",
+            "categoria_visual": "pantalla_error",
+            "diagnostico": "error_computadora"
+        },
+        {
+            "intencion": "sistemas",
+            "categoria_visual": "pantalla_error",
+            "diagnostico": "error_sistemas"
+        },
+        {
+            "intencion": "correo",
+            "categoria_visual": "pantalla_error",
+            "diagnostico": "error_correo"
+        }
+    ],
+    "diagnosticos_visuales_aclaracion": {
+        "atasco_papel": "atasco_papel",
+        "computadora_dell": "computadoras",
+        "impresora": "impresoras",
+        "monitor_sin_senal": "monitor_sin_senal",
+        "pantalla_error": null
+    }
+}

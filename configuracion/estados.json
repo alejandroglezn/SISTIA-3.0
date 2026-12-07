@@ -1,0 +1,92 @@
+{
+    "estados": [
+        "en_diagnostico",
+        "escalado",
+        "esperando_aclaracion",
+        "esperando_confirmacion",
+        "esperando_informacion",
+        "finalizado",
+        "inicio"
+    ],
+    "estados_terminales": [
+        "escalado",
+        "finalizado"
+    ],
+    "estados_espera": [
+        "esperando_aclaracion",
+        "esperando_confirmacion",
+        "esperando_informacion"
+    ],
+    "campos_estado": [
+        "categoria_imagen",
+        "confianza_visual",
+        "diagnostico",
+        "estado_conversacion",
+        "historial",
+        "intencion",
+        "mensaje_usuario",
+        "pregunta_actual",
+        "requiere_soporte",
+        "solucionado",
+        "verificaciones"
+    ],
+    "campos_respuesta": [
+        "accion",
+        "categoria_imagen",
+        "compatibilidad",
+        "confianza_visual",
+        "diagnostico",
+        "errores",
+        "estado_conversacion",
+        "exito",
+        "intencion",
+        "mensaje",
+        "nivel_confianza",
+        "pregunta",
+        "recomendacion",
+        "regla",
+        "requiere_soporte",
+        "solucionado"
+    ],
+    "matriz_delegacion": {
+        "inicio": "procesar_interaccion_inicial",
+        "esperando_informacion": "procesar_estado_espera_agente",
+        "esperando_confirmacion": "procesar_estado_espera_agente",
+        "esperando_aclaracion": "procesar_estado_espera_agente",
+        "en_diagnostico": "procesar_interaccion_seguimiento",
+        "finalizado": null,
+        "escalado": null
+    },
+    "matriz_transiciones": {
+        "inicio": [
+            "en_diagnostico",
+            "esperando_aclaracion",
+            "esperando_confirmacion",
+            "esperando_informacion"
+        ],
+        "esperando_informacion": [
+            "en_diagnostico",
+            "esperando_aclaracion",
+            "esperando_confirmacion",
+            "esperando_informacion"
+        ],
+        "esperando_confirmacion": [
+            "en_diagnostico",
+            "esperando_aclaracion",
+            "esperando_confirmacion",
+            "esperando_informacion"
+        ],
+        "esperando_aclaracion": [
+            "en_diagnostico",
+            "esperando_aclaracion",
+            "esperando_informacion"
+        ],
+        "en_diagnostico": [
+            "en_diagnostico",
+            "escalado",
+            "finalizado"
+        ],
+        "finalizado": [],
+        "escalado": []
+    }
+}
