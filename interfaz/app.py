@@ -153,6 +153,16 @@ nombres_estados = {
 
 def solicitar_api(metodo, endpoint, **kwargs):
 
+    token = os.environ.get("SISTIA_API_TOKEN", "")
+
+    headers = dict(kwargs.pop("headers", {}) or {})
+
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+
+    kwargs["headers"] = headers
+
+
     try:
 
         respuesta = requests.request(
